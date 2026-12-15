@@ -206,3 +206,36 @@ Group-G-Renewable-Energy/
 
 
 
+
+## 7. Ethiopian Wind Data Ingestion
+
+### Data Source
+- Dataset: Ethiopia - Wind Measurement Data
+- Site: ETH_Wind_Adigala_Somali
+- Location: Somali Region, Ethiopia
+- Latitude: 10.434249
+- Longitude: 42.231172
+- Elevation: 764 meters
+- Source: World Bank / ESMAP
+
+### Data Processing
+1. Read the original QC CSV file using Pandas.
+2. Convert timestamps to UTC.
+3. Convert measurement columns to numeric values.
+4. Remove invalid timestamps and duplicate records.
+5. Exclude records flagged as erroneous or invalid by source QC comments.
+6. Remove the Comments column after filtering.
+7. Add site location metadata.
+8. Save the cleaned dataset as Parquet.
+
+### Output
+- File: data/processed/wind_clean.parquet
+- Records: 47,728
+- Columns: 57
+- Missing values: 0
+- Format: Apache Parquet
+
+### Verification
+The cleaned Parquet dataset was successfully read using PySpark.
+
+Note: This dataset contains wind resource measurements, not actual electricity generation records.
