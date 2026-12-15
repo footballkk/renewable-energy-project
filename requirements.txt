@@ -1,1 +1,11 @@
-# Project Python dependencies
+# Data processing
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+
+# Data ingestion
+requests==2.34.2
+boto3==1.45.0
+
+# Big data processing
+pyspark==3.5.3
