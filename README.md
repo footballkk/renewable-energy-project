@@ -88,3 +88,11 @@ The scripts create these Parquet files in `data/processed/`:
 The Adigala dataset contains wind resource measurements, including wind speed and direction. It does not directly contain measured electricity generation.
 
 Solar and weather observations are from the PVDAQ system location in the United States, while wind observations are from Adigala, Ethiopia. They are processed as separate datasets.
+
+## 11. Run the Complete Pipeline
+
+From the project root, activate the virtual environment and run:
+
+    python etl/run_pipeline.py
+
+The script processes the downloaded raw datasets and generates the cleaned Parquet files in `data/processed/`. It does not download the raw datasets.

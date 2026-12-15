@@ -239,3 +239,49 @@ Group-G-Renewable-Energy/
 The cleaned Parquet dataset was successfully read using PySpark.
 
 Note: This dataset contains wind resource measurements, not actual electricity generation records.
+
+## 8. Running the Complete ETL Pipeline
+
+The project includes a main pipeline runner:
+
+`etl/run_pipeline.py`
+
+It executes the existing processing scripts in the following order:
+
+1. `etl/transform_solar.py` - cleans and transforms solar measurements.
+2. `etl/transform_solar_weather.py` - aggregates hourly weather into daily summaries.
+3. `etl/merge_solar_weather.py` - joins solar and weather data by date.
+4. `ingestion/wind_ingestion.py` - cleans Ethiopian Adigala wind measurements.
+5. `etl/transform.py` - transforms Arba Minch weather data.
+
+### Execution
+
+Activate the Python virtual environment and run this command from the project root:
+
+    python etl/run_pipeline.py
+
+The pipeline checks that its required raw input files exist before processing. It stops if a processing step fails.
+
+### Successful Pipeline Test
+
+The pipeline was executed successfully using the downloaded raw datasets.
+
+Results:
+
+- Solar measurements: 1,741 daily records.
+- Daily weather: 1,782 records.
+- Combined solar and weather: 1,741 records.
+- Ethiopian Adigala wind: 47,728 records.
+- Arba Minch weather: 168 records.
+
+The five processed Parquet datasets were generated in `data/processed/`.
+
+### Output Files
+
+- `solar_clean.parquet`
+- `solar_weather_daily.parquet`
+- `solar_weather_combined.parquet`
+- `wind_clean.parquet`
+- `weather_clean.parquet`
+
+The Adigala dataset represents wind-resource measurements, not directly measured electricity generation.
